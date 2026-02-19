@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5, user-scalable=yes">
+    <title>منصة المحادثة الذكية | RuleEngine</title>
+
+    <!-- Font Awesome 6 (مجاني) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <!-- Bootstrap RTL مع نسخة محدثة -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.rtl.min.css">
+    <!-- Animate.css للحركات -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+    <link rel="stylesheet" href="/bot/assets/rule-engine.css">
+
+</head>
+<body>
+    <div class="main-container">
+        <!-- الهيدر الموحد -->
+        <div class="app-header animate__animated animate__fadeInDown">
+            <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center">
+                <div>
+                    <div class="app-title">
+                        <i class="fas fa-robot"></i>
+                        <span>RuleEngine</span>
+                    </div>
+                    <p class="app-subtitle">
+                        <i class="fas fa-bolt"></i>
+                        منصة المحادثة الذكية | إدارة الردود الآلية
+                    </p>
+                </div>
+                <div class="mt-3 mt-md-0">
+                    <span class="connection-badge">
+                        <i class="fas fa-circle status-dot status-connected" id="connectionStatus"></i>
+                        <span class="me-2 d-none d-sm-inline">اتصال مباشر</span>
+                    </span>
+                </div>
+            </div>
+        </div>
+
+        <!-- الإحصائيات -->
+        <div class="row g-3 mb-4">
+            <div class="col-md-4 col-sm-6">
+                <div class="stats-card animate__animated animate__fadeInUp">
+                    <div class="stats-icon">
+                        <i class="fas fa-database"></i>
+                    </div>
+                    <div class="stats-info">
+                        <h6>إجمالي القواعد</h6>
+                        <h3 id="totalRules">0</h3>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 col-sm-6">
+                <div class="stats-card animate__animated animate__fadeInUp delay-100">
+                    <div class="stats-icon">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <div class="stats-info">
+                        <h6>نشط</h6>
+                        <h3 id="activeRules">0</h3>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 col-sm-6">
+                <div class="stats-card animate__animated animate__fadeInUp delay-200">
+                    <div class="stats-icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <div class="stats-info">
+                        <h6>آخر تحديث</h6>
+                        <h3 id="lastUpdate">-</h3>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- بطاقة إضافة قاعدة -->
+        <div class="modern-card animate__animated animate__fadeInUp">
+            <div class="card-header-gradient">
+                <h5>
+                    <i class="fas fa-plus-circle"></i>
+                    إضافة قاعدة جديدة
+                </h5>
+            </div>
+            <div class="card-body-custom">
+                <form id="addForm" class="row g-3">
+                    <div class="col-lg-4 col-md-6">
+                        <div class="position-relative">
+                            <i class="fas fa-key position-absolute top-50 start-0 translate-middle-y ms-3 icon-primary"></i>
+                            <input type="text" name="keyword" class="form-control modern-input ps-5" 
+                                   placeholder="الكلمة المفتاحية" required>
+                        </div>
+                    </div>
+                    <div class="col-lg-5 col-md-6">
+                        <div class="position-relative">
+                            <i class="fas fa-reply position-absolute top-50 start-0 translate-middle-y ms-3 icon-primary"></i>
+                            <input type="text" name="reply" class="form-control modern-input ps-5" 
+                                   placeholder="الرد المخصص" required>
+                        </div>
+                    </div>
+                    <div class="col-lg-1 col-md-4">
+                        <div class="form-check mt-2">
+                            <input class="form-check-input" type="checkbox" name="is_active" id="addActive" checked>
+                            <label class="form-check-label fw-bold" for="addActive">
+                                <i class="fas fa-power-off me-1"></i>
+                                نشط
+                            </label>
+                        </div>
+                    </div>
+                    <div class="col-lg-2 col-md-4">
+                        <button type="submit" class="btn-modern btn-gradient-primary w-100" id="submitBtn">
+                            <i class="fas fa-save"></i>
+                            حفظ
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- بطاقة عرض القواعد -->
+        <div class="modern-card animate__animated animate__fadeInUp">
+            <div class="card-header-gradient d-flex flex-column flex-md-row justify-content-between align-items-md-center">
+                <h5 class="mb-2 mb-md-0">
+                    <i class="fas fa-list"></i>
+                    قائمة القواعد
+                </h5>
+                <div class="d-flex gap-2 w-100 w-md-auto">
+                    <div class="search-box flex-grow-1">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="searchInput" class="form-control modern-input search-input" 
+                               placeholder="بحث عن قاعدة...">
+                    </div>
+                    <button id="refreshBtn" type="button" class="btn-modern btn-outline-modern">
+                        <i class="fas fa-sync-alt"></i>
+                        <span class="d-none d-md-inline">تحديث</span>
+                    </button>
+                </div>
+            </div>
+            <div class="card-body-custom">
+                <div class="table-responsive">
+                    <table class="table table-modern">
+                        <thead>
+                            <tr>
+                                <th><i class="fas fa-hashtag me-1"></i>ID</th>
+                                <th><i class="fas fa-key me-1"></i>الكلمة</th>
+                                <th><i class="fas fa-reply me-1"></i>الرد</th>
+                                <th><i class="fas fa-toggle-on me-1"></i>الحالة</th>
+                                <th><i class="fas fa-cog me-1"></i>الإجراءات</th>
+                            </tr>
+                        </thead>
+                        <tbody id="rulesBody">
+                            <tr>
+                                <td colspan="5" class="text-center py-5">
+                                    <div class="spinner-modern"></div>
+                                    <p class="text-muted mt-3">جاري تحميل البيانات...</p>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- مودال التعديل -->
+    <div class="modal fade modern-modal" id="editModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">
+                        <i class="fas fa-edit me-2"></i>
+                        تعديل القاعدة
+                    </h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="editForm">
+                        <input type="hidden" id="editId">
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">
+                                <i class="fas fa-key me-1 icon-primary"></i>
+                                الكلمة المفتاحية
+                            </label>
+                            <input type="text" class="form-control modern-input" id="editKeyword" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">
+                                <i class="fas fa-reply me-1 icon-primary"></i>
+                                الرد المخصص
+                            </label>
+                            <input type="text" class="form-control modern-input" id="editReply" required>
+                        </div>
+                        <div class="mb-3">
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="editActive">
+                                <label class="form-check-label fw-bold" for="editActive">
+                                    <i class="fas fa-power-off me-1"></i>
+                                    قاعدة نشطة
+                                </label>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn-modern btn-outline-modern" data-bs-dismiss="modal">
+                        <i class="fas fa-times"></i>
+                        إلغاء
+                    </button>
+                    <button type="submit" form="editForm" class="btn-modern btn-gradient-primary">
+                        <i class="fas fa-save"></i>
+                        حفظ التغييرات
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- السكريبتات -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="/bot/assets/rule-engine.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+{
+  "welcome": {
+    "text": "مرحباً بك! كيف يمكنني مساعدتك؟",
+    "options": [
+        {"label": "الأسعار", "payload": "pricing"},
+        {"label": "الدعم الفني", "payload": "support"}
+    ]
+  }
+}

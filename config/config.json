@@ -1,0 +1,45 @@
+{
+    "app": {
+        // تم تحديد عدد الخيوط بـ 4 أو 8 (حسب معالج السيرفر) بدلاً من 0 (Auto)
+        // لإعطاء استقرار أكبر لعمليات الذاكرة الحية RAM
+        "number_of_threads": 4, 
+        "enable_session": false,
+        "document_root": "/home/kshble/projects/chatbot_platform/views",
+        "use_implicit_page": false,
+        "upload_path": "uploads",
+        "file_types": ["html", "js", "css", "png", "jpg", "ico", "csp"],
+        "log": {
+            "logfile_base_name": "/home/kshble/projects/chatbot_platform/logs/chatbot",
+            "log_size_limit": 10000000,
+            "log_level": "DEBUG" 
+        }
+    },
+    "db_clients": [
+        {
+            "name": "default",
+            "rdbms": "postgresql",
+            "host": "127.0.0.1",
+            "port": 5432,
+            "dbname": "my_goapp_db",
+            "user": "go_user_lang",
+            "password": "YOUR_PASSWORD_HERE",
+            // رفع عدد الاتصالات لضمان عدم تأخر لوحة التحكم عند تحديث القواعد
+            "number_of_connections": 15,
+            "timeout": 30,
+            "is_fast": true 
+        }
+    ],
+    "listeners": [
+        {
+            // تغيير المنفذ إلى 5555 ليتوافق مع إعدادات Nginx التي اقترحتها لك سابقاً
+            "address": "127.0.0.1",
+            "port": 5555,
+            "https": false
+        }
+    ],
+    "custom_config": {
+        // يمكنك إضافة توكن فيسبوك هنا ليكون الكود أنظف
+        "fb_verify_token": "your_secret_8855_9922",
+        "fb_page_access_token": "EAASZCTk3eRZAMBQvO45FivMrZA4iEFzxl8G9VXonp3klSGy4bOBypUBKp2a4FVwJUqEj477kHNJs44XezwZBS9ASqoZC2IC8tmtZAP4nFoOXlLb5R0SmFhBMSnpprO80rQBXCH9p4hUweoZCucWLZC2qK2faYzTuZBJhoWEbYEjRKBc3oAMZBkkuha9ZAvqfwt3FeZAXQyZCY2ZBOY6wZDZD"
+    }
+}
